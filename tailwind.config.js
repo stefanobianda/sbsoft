@@ -1,4 +1,6 @@
+
 import defaultTheme from 'tailwindcss/defaultTheme';
+import typography from '@tailwindcss/typography';
 
 /** @type {import('tailwindcss').Config} */
 export default {
@@ -9,11 +11,13 @@ export default {
         './resources/**/*.js',
         './resources/**/*.vue',
     ],
+
     theme: {
         extend: {
             fontFamily: {
                 sans: ['Figtree', ...defaultTheme.fontFamily.sans],
             },
+
             keyframes: {
                 'zoom-pan': {
                     '0%': {
@@ -24,12 +28,14 @@ export default {
                     },
                 },
             },
+
             animation: {
                 'zoom-pan': 'zoom-pan 10s ease-in-out infinite alternate',
             },
         },
     },
+
     plugins: [
-        require('@tailwindcss/typography'),
-      ],
+        typography,
+    ],
 };
